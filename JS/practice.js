@@ -17,3 +17,67 @@ function canPost(message) {
 }
 
 console.log(canPost("This message is too long to fit into either of the characters limit for a social media post hence should not be allowed"));
+
+/* Given a matrix (an array of arrays) of single letters and a word to find, return the start and end indices of the word in the matrix.
+
+The given matrix will be filled with all lowercase letters (a-z).
+The word to find will always be in the matrix exactly once.
+The word to find will always be in a straight line in one of these directions:
+left to right
+right to left
+top to bottom
+bottom to top
+*/
+
+function findWord(matrix, word) {
+  let newArray=[];
+  matrix.forEach((array, rowIndex)=>{
+    let arrayWord=array.join("");
+    let arrayReversed=[...array].reverse()
+    let arrayReversedWord=arrayReversed.join("");
+    if (arrayWord===word){
+      newArray.push([rowIndex, 0], [rowIndex, word.length-1]);
+    }
+    if (arrayReversedWord===word){
+      newArray.push([rowIndex, 0], [rowIndex, word.length-1]);
+    
+
+    }
+  })
+
+  /* create an empty array
+  go from column at index 0 to last one one and for each create
+  an empty array that you push to the empty array
+  Now go through each row.
+  take the value of each row and at specific  column Index, add the column value to the inner arrays
+  now loop through each array and find the match to the word
+
+   */
+    
+  let columns=[];
+  for (let i=0; i<=matrix[0].length-1; i++){
+    columns.push([]);
+  }
+  matrix.forEach(row=>{
+    row.forEach((value, colIndex)=>{
+      columns[colIndex].push(value);
+    })
+  })
+  columns.forEach((colArray, colIndex)=>{
+    let colWord=colArray.join("");
+    let colReversedWord=[...colArray].reverse().join();
+
+    if (colWord===word){
+      newArray.push([0, colIndex], [word.length-1, colIndex])
+    }
+  })
+
+  
+ 
+
+
+
+
+  return newArray;
+}
+console.log(findWord([["a", "c", "t"], ["t", "a", "t"], ["c", "t", "c"]], "cat"))
