@@ -103,3 +103,33 @@ console.log(getExtension("document.TXT"))
   return newArray;
 }
 console.log(findWord([["a", "c", "t"], ["t", "a", "t"], ["c", "t", "c"]], "cat"))
+
+
+/*
+s It the Weekend?
+Given a date in the format "YYYY-MM-DD", return the number of days left until the weekend.
+
+The weekend starts on Saturday.
+If the given date is Saturday or Sunday, return "It's the weekend!".
+Otherwise, return "X days until the weekend.", where X is the number of days until Saturday.
+If X is 1, use "day" (singular) instead of "days" (plural).
+Make sure the calculation ignores your local timezon
+ */
+
+function daysUntilWeekend(dateString) {
+  let date=new Date(dateString);
+  let specificDay=date.getDay();
+  
+  let saturday=6
+  let numDays=saturday-specificDay;
+  if (numDays > 0 && numDays !==0){
+    return `${numDays} until the weekend`
+  } else 
+    return "It's the weekend"
+  
+
+
+
+  return numDays;
+}
+console.log(daysUntilWeekend("2025-12-06"))
